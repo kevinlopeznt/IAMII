@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estrategia IAMII – Instituciones Amigas de la Mujer y la Infancia</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --warm-white: #fffaf4;
+    --blush: #f5c5a3;
+    --terra: #c8603a;
+    --deep: #3b2314;
+    --sage: #7a9e7e;
+    --sage-light: #d4e8d5;
+    --gold: #e8a838;
+    --gold-light: #fdefc3;
+    --sky: #6fa3c0;
+    --sky-light: #d8edf5;
+    --lilac: #a07db8;
+    --lilac-light: #ecdff5;
+    --coral: #e8705a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 80px 32px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 80%, rgba(200,96,58,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 80% 20%, rgba(122,158,126,0.2) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--terra);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 700px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--blush);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: #c9b8a8;
+    max-width: 560px;
+    margin: 0 auto 36px;
+    position: relative;
+  }
+  .hero-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-nav a {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--cream);
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-nav a:hover { background: var(--terra); transform: translateY(-2px); }
+
+  /* SECTIONS */
+  .section {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 64px 24px;
+  }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--terra);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--deep);
+    margin-bottom: 20px;
+  }
+  .section-body {
+    font-size: 1.05rem;
+    color: #5a3d28;
+    max-width: 680px;
+  }
+
+  /* OBJETIVO BLOCK */
+  .objetivo-card {
+    background: var(--deep);
+    color: var(--cream);
+    border-radius: 20px;
+    padding: 40px 44px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 32px;
+  }
+  .objetivo-card::after {
+    content: '🌿';
+    font-size: 120px;
+    position: absolute;
+    right: -10px;
+    bottom: -20px;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .objetivo-card p {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    max-width: 620px;
+    color: #e8d8c8;
+  }
+  .objetivo-card strong { color: var(--blush); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1.5px solid #e8d8c8; margin: 0 24px; }
+
+  /* PILARES */
+  .pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+  .pilar-card {
+    border-radius: 16px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .pilar-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(59,35,20,0.12); }
+  .pilar-card.p1 { background: var(--gold-light); }
+  .pilar-card.p2 { background: var(--sage-light); }
+  .pilar-card.p3 { background: var(--sky-light); }
+  .pilar-icon { font-size: 2.4rem; margin-bottom: 16px; }
+  .pilar-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .pilar-card p { font-size: 0.93rem; color: #5a3d28; line-height: 1.65; }
+
+  /* 10 PASOS */
+  #pasos { background: var(--warm-white); }
+  .pasos-intro { max-width: 880px; margin: 0 auto; padding: 64px 24px 0; }
+  .pasos-container { max-width: 880px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  .paso-item {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid #e8d8c8;
+    background: #fff;
+    transition: box-shadow 0.2s;
+  }
+  .paso-item:hover { box-shadow: 0 6px 24px rgba(59,35,20,0.09); }
+
+  .paso-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    min-height: 72px;
+  }
+  .paso-num.c1 { background: var(--terra); }
+  .paso-num.c2 { background: var(--sage); }
+  .paso-num.c3 { background: var(--sky); }
+  .paso-num.c4 { background: var(--lilac); }
+  .paso-num.c5 { background: var(--gold); }
+
+  .paso-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    cursor: pointer;
+    user-select: none;
+    gap: 12px;
+  }
+  .paso-header h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1.35;
+    flex: 1;
+  }
+  .paso-toggle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1.5px solid #e0cfc0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.3s;
+    color: var(--terra);
+    font-weight: bold;
+  }
+  .paso-item.open .paso-toggle { transform: rotate(45deg); background: var(--terra); color: #fff; border-color: var(--terra); }
+
+  .paso-body {
+    display: none;
+    padding: 0 24px 20px 24px;
+    font-size: 0.97rem;
+    color: #5a3d28;
+    line-height: 1.72;
+    border-top: 1px solid #f0e4d6;
+  }
+  .paso-body.visible { display: block; animation: fadeSlide 0.3s ease; }
+  .paso-body .criterio {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--deep);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+    margin-top: 4px;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CONTEXTO */
+  .contexto-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .ctx-card {
+    background: #fff;
+    border: 1.5px solid #e8d8c8;
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .ctx-card .emoji { font-size: 2rem; margin-bottom: 12px; }
+  .ctx-card h3 { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--deep); }
+  .ctx-card p { font-size: 0.93rem; color: #5a3d28; line-height: 1.65; }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    color: #c9b8a8;
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 0.9rem;
+  }
+  footer strong { color: var(--blush); }
+
+  /* RESPONSIVE */
+  @media (max-width: 560px) {
+    .objetivo-card { padding: 28px 24px; }
+    .paso-header { padding: 14px 16px; }
+    .paso-body { padding: 0 16px 16px; }
+  }
+
+  /* ===== BIENVENIDA MODAL ===== */
+  .welcome-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30,14,6,0.82);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: fadeIn 0.5s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .welcome-box {
+    background: var(--warm-white);
+    border-radius: 24px;
+    padding: 48px 44px 40px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+    animation: popIn 0.45s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.85) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .welcome-emoji { font-size: 3.5rem; margin-bottom: 16px; }
+  .welcome-box h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .welcome-box p {
+    font-size: 1rem;
+    color: #5a3d28;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .welcome-box p strong { color: var(--terra); }
+  .welcome-btn {
+    background: var(--deep);
+    color: var(--cream);
+    border: none;
+    padding: 14px 36px;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .welcome-btn:hover { background: var(--terra); transform: translateY(-2px); }
+
+  /* ===== JUEGO ===== */
+  #juego {
+    background: var(--deep);
+    padding: 64px 24px;
+  }
+  .juego-inner { max-width: 860px; margin: 0 auto; }
+  #juego .section-label { color: var(--blush); }
+  #juego .section-title { color: var(--cream); }
+  #juego .section-body { color: #c9b8a8; margin-bottom: 36px; }
+
+  /* Progress bar */
+  .progress-wrap {
+    background: rgba(255,255,255,0.1);
+    border-radius: 100px;
+    height: 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--terra), var(--gold));
+    border-radius: 100px;
+    transition: width 0.5s ease;
+  }
+  .progress-label {
+    font-size: 13px;
+    color: #c9b8a8;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .score-live {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* Question card */
+  .question-card {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 36px 36px 28px;
+    animation: fadeSlide 0.4s ease;
+  }
+  .q-scenario {
+    display: inline-block;
+    background: var(--terra);
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .q-text {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: var(--cream);
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 28px;
+  }
+
+  /* Options grid — big emoji cards */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .opt-card {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 24px 16px 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    user-select: none;
+  }
+  .opt-card:hover:not(.disabled) {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.13);
+    border-color: var(--gold);
+  }
+  .opt-card .opt-emoji { font-size: 3rem; display: block; margin-bottom: 10px; line-height: 1; }
+  .opt-card .opt-label {
+    font-size: 0.88rem;
+    color: #e8d8c8;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .opt-card.correct {
+    background: rgba(122,158,126,0.3) !important;
+    border-color: var(--sage) !important;
+    transform: scale(1.04);
+  }
+  .opt-card.wrong {
+    background: rgba(200,96,58,0.25) !important;
+    border-color: var(--terra) !important;
+    opacity: 0.7;
+  }
+  .opt-card.disabled { cursor: default; pointer-events: none; }
+
+  /* Feedback */
+  .feedback-box {
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 0.97rem;
+    line-height: 1.6;
+    margin-top: 8px;
+    display: none;
+    animation: fadeSlide 0.3s ease;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box.ok {
+    background: rgba(122,158,126,0.2);
+    border: 1px solid var(--sage);
+    color: #d4e8d5;
+  }
+  .feedback-box.fail {
+    background: rgba(200,96,58,0.2);
+    border: 1px solid var(--terra);
+    color: var(--blush);
+  }
+  .feedback-box strong { color: #fff; }
+
+  /* Next btn */
+  .btn-next {
+    display: none;
+    margin-top: 20px;
+    background: var(--terra);
+    color: #fff;
+    border: none;
+    padding: 13px 32px;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-next:hover { background: var(--coral); transform: translateY(-2px); }
+  .btn-next.show { display: inline-block; animation: fadeSlide 0.3s ease; }
+
+  /* Results screen */
+  .result-screen {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+    animation: fadeSlide 0.5s ease;
+  }
+  .result-screen.show { display: block; }
+  .result-trophy { font-size: 5rem; margin-bottom: 16px; }
+  .result-title {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .result-score {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 12px 0;
+    font-family: 'Fraunces', serif;
+  }
+  .result-msg { color: #c9b8a8; font-size: 1.05rem; max-width: 480px; margin: 0 auto 28px; }
+  .btn-retry {
+    background: var(--gold);
+    color: var(--deep);
+    border: none;
+    padding: 14px 36px;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-retry:hover { background: var(--blush); transform: translateY(-2px); }
+  .medals { display: flex; justify-content: center; gap: 16px; margin: 20px 0; flex-wrap: wrap; }
+  .medal { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 20px; font-size: 0.9rem; color: #e8d8c8; }
+  .medal span { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<!-- BIENVENIDA -->
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-box">
+    <div class="welcome-emoji">👋</div>
+    <h2>¡Hola! Bienvenido/a</h2>
+    <p>Esta estrategia ha sido esquematizada en HTML por <strong>Kevin Harrison Lopez Benavides</strong>, estudiante de medicina, para explicarte la estrategia <strong>IAMII – Instituciones Amigas de la Mujer y la Infancia</strong>.<br><br>Encontrarás información completa, los 10 pasos de la estrategia y un juego interactivo para poner a prueba lo que aprendas. ¡Disfruta el recorrido!</p>
+    <button class="welcome-btn" onclick="document.getElementById('welcomeOverlay').style.display='none'">¡Empezar a explorar! →</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Estrategia en Salud Materna e Infantil</div>
+  <h1>Instituciones <em>Amigas</em> de la Mujer y la Infancia</h1>
+  <p class="hero-sub">Conoce la estrategia IAMII: qué es, sus pilares y los 10 pasos que guían la atención con calidad y calidez para madres, niñas y niños.</p>
+  <nav class="hero-nav">
+    <a href="#objetivo">¿Qué es?</a>
+    <a href="#contexto">¿Por qué?</a>
+    <a href="#pilares">Sus Pilares</a>
+    <a href="#pasos">Los 10 Pasos</a>
+    <a href="#juego">🎮 Juego</a>
+  </nav>
+</header>
+
+<!-- OBJETIVO -->
+<section id="objetivo" class="section">
+  <p class="section-label">Objetivo</p>
+  <h2 class="section-title">¿Qué busca la estrategia IAMII?</h2>
+  <p class="section-body">La estrategia IAMII orienta al personal de salud —administrativo y asistencial— para ofrecer una atención con <strong>calidad y calidez</strong> que favorezca a las mujeres, niñas y niños atendidos en la institución.</p>
+  <div class="objetivo-card">
+    <p>Su propósito central es <strong>capacitar a todo el equipo institucional</strong> sobre la Política IAMII, estimulando actitudes y prácticas que promuevan la adopción de esta política en favor de la <strong>salud materna e infantil</strong>: desde el embarazo, el parto y el posparto, hasta el crecimiento y desarrollo de los niños y niñas.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTEXTO -->
+<section id="contexto" class="section">
+  <p class="section-label">Contexto</p>
+  <h2 class="section-title">¿Por qué es importante?</h2>
+  <p class="section-body">En Colombia, las brechas de pobreza y los determinantes sociales inciden directamente en la salud infantil. IAMII responde a este desafío con acciones concretas.</p>
+  <div class="contexto-cols">
+    <div class="ctx-card">
+      <div class="emoji">📋</div>
+      <h3>Plan Nacional de Salud Pública 2021–2030</h3>
+      <p>Promueve el abordaje integral de la mujer antes, durante y después del evento obstétrico, garantizando atención humanizada y salud materna y perinatal.</p>
+    </div>
+    <div class="ctx-card">
+      <div class="emoji">🤱</div>
+      <h3>Plan Decenal de Lactancia Materna (PDLM)</h3>
+      <p>Busca mejorar la lactancia materna exclusiva los primeros 6 meses y la alimentación complementaria hasta los dos años, empoderando a madres y familias con conocimiento y apoyo.</p>
+    </div>
+    <div class="ctx-card">
+      <div class="emoji">🏥</div>
+      <h3>Sistema de Garantía de Calidad (SOGC)</h3>
+      <p>IAMII se articula con el Sistema Obligatorio de Garantía de la Calidad y el Plan de Desarrollo Institucional, especialmente en el componente de humanización de la atención en salud.</p>
+    </div>
+    <div class="ctx-card">
+      <div class="emoji">🌱</div>
+      <h3>Lactancia Materna como recurso natural</h3>
+      <p>Frente a las brechas de pobreza, la lactancia materna es la mejor alternativa alimenticia existente para mejorar la nutrición de niñas y niños. Promoverla, mantenerla y protegerla es un deber institucional.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PILARES -->
+<section id="pilares" class="section">
+  <p class="section-label">Los Tres Pilares</p>
+  <h2 class="section-title">Los fundamentos de IAMII</h2>
+  <p class="section-body">La estrategia se sostiene sobre tres pilares que definen cómo se organiza y brinda la atención integral a la población materna e infantil.</p>
+  <div class="pilares-grid">
+    <div class="pilar-card p1">
+      <div class="pilar-icon">🔗</div>
+      <h3>Integración de Servicios y Programas</h3>
+      <p>Combina intervenciones eficaces y seguras: atención preconcepcional, planificación familiar, prevención de transmisión materno-infantil de infecciones, atención prenatal, parto con calidad, vacunación, registro civil, crecimiento y desarrollo, entre otras.</p>
+    </div>
+    <div class="pilar-card p2">
+      <div class="pilar-icon">🔄</div>
+      <h3>Continuidad de la Atención</h3>
+      <p>Garantiza que los cuidados iniciados en la institución continúen en el hogar y la comunidad. Se establecen mecanismos institucionales y grupos de apoyo comunitario que sirven de puente para la promoción y recuperación de la salud.</p>
+    </div>
+    <div class="pilar-card p3">
+      <div class="pilar-icon">⭐</div>
+      <h3>Óptima Calidad de la Atención</h3>
+      <p>Enmarcada en el SOGC, la calidez de la atención es el atributo mayor de la calidad. Es lo que da verdadero significado al concepto de "Institución Amiga de la Mujer y la Infancia".</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- 10 PASOS -->
+<div id="pasos">
+<div class="pasos-intro">
+  <p class="section-label">Los Diez Pasos</p>
+  <h2 class="section-title">¿Cómo se implementa IAMII?</h2>
+  <p class="section-body">La estrategia contempla 10 pasos concretos para la promoción, protección y atención de la salud y nutrición materna e infantil. Toca cada paso para conocer su criterio y cómo se aplica en la institución.</p>
+</div>
+<div class="pasos-container">
+
+  <!-- Paso 1 -->
+  <div class="paso-item" onclick="togglePaso(this)">
+    <div class="paso-num c1">1</div>
+    <div>
+      <div class="paso-header">
+        <h3>Política institucional para la salud y nutrición materna e infantil</h3>
+        <div class="paso-toggle">+</div>
+      </div>
+      <div class="paso-body">
+        <span class="criterio">Criterio Global</span>
+        <p>Disponer de una política institucional para la promoción, protección, atención y apoyo en salud y nutrición a la población materna e infantil.</p>
+        <br>
+        <p>La institución cuenta con una política definida según los lineamientos del Ministerio de Protección Social. Existe un <strong>Comité IAMII</strong> que se reúne mensualmente, con Resolución actualizada que respalda su funcionamiento.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 2 -->
+  <div class="paso-item" onclick="togglePaso(this)">
+    <div class="paso-num c2">2</div>
+    <div>
+      <div class="paso-header">
+        <h3>Capacitación de todo el personal que atiende a madres, niñas y niños</h3>
+        <div class="paso-toggle">+</div>
+      </div>
+      <div class="paso-body">
+        <span class="criterio">Criterio Global</span>
+        <p>Capacitar a todo el personal en la política IAMII para que esté en condiciones de poner en práctica las acciones de salud y nutrición en favor de la mujer y la infancia.</p>
+        <br>
+        <p>La política se socializa en los procesos de <strong>inducción y reinducción</strong> del personal cada mes. Se realizan capacitaciones en Lactancia Materna que incluyen componente teórico y práctico, mejorando las habilidades del personal para abordar adecuadamente a madres y familias.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 3 -->
+  <div class="paso-item" onclick="togglePaso(this)">
+    <div class="paso-num c3">3</div>
+    <div>
+      <div class="paso-header">
+        <h3>Información y preparación a mujeres gestantes y sus familias</h3>
+        <div class="paso-toggle">+</div>
+      </div>
+      <div class="paso-body">
+        <span class="criterio">Criterio Global</span>
+        <p>Brindar a las mujeres gestantes y sus familias información, educación y atención oportuna para que puedan vivir satisfactoriamente su gestación, y prepararse para el parto, el puerperio, la lactancia materna y la crianza.</p>
+        <br>
+        <p>Se brinda un <strong>programa de preparación para la Maternidad y la Paternidad</strong>, desarrollado por un equipo interdisciplinario: ginecólogo, pediatra, enfermera, psicólogo, trabajadora social, fisioterapeuta y odontopediatra. Participan madres ambulatorias y hospitalizadas de la Unidad de Alto Riesgo, junto con la persona significativa elegida por la madre.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 4 -->
+  <div class="paso-item" onclick="togglePaso(this)">
+    <div class="paso-num c4">4</div>
+    <div>
+      <div class="paso-header">
+        <h3>Atención del trabajo de parto y el parto con calidad, calidez y acompañamiento</h3>
+        <div class="paso-toggle">+</div>
+      </div>
+      <div class="paso-body">
+        <span class="criterio">Criterio Global</span>
+        <p>Garantizar la atención del trabajo de parto y el parto con calidad y calidez, acompañada de una persona significativa para la madre, dentro de un ambiente digno y de respeto.</p>
+        <br>
+        <p>Se aplica una <strong>guía de acompañamiento</strong> durante el trabajo de parto y parto, promoviendo el parto respetado. Se verifica la adherencia del personal mediante listas de chequeo que incluyen: si el bebé fue colocado en <strong>contacto piel a piel</strong> y si el recién nacido recibió lactancia en la primera hora de nacido.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 5 -->
+  <div class="paso-item" onclick="togglePaso(this)">
+    <div class="paso-num c5">5</div>
+    <div>
+      <div class="paso-header">
+        <h3>Orientación efectiva a madres, padres y cuidadores durante el posparto</h3>
+        <div class="paso-toggle">+</div>
+      </div>
+      <div class="paso-body">
+        <span class="criterio">Criterio Global</span>
+        <p>Ofrecer orientación y ayuda efectiva sobre la promoción, protección y atención en salud y nutrición de las madres y los recién nacidos durante el posparto.</p>
+        <br>
+        <p>Se educa a la madre y su familia en lactancia materna, incluso si hay separación por situaciones de salud. Se garantiza educación sobre <strong>autocuidado, nutrición materna, puericultura y signos de alarma</strong>. Se garantiza vacunación oportuna antes del alta según el Esquema PAI, así como toma de TSH neonatal y hemoclasificación, entregando los resultados a los padres con la debida orientación.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 6 -->
+  <div class="paso-item" onclick="togglePaso(this)">
+    <div class="paso-num c1">6</div>
+    <div>
+      <div class="paso-header">
+        <h3>Apoyo efectivo a la lactancia materna exclusiva y alimentación complementaria</h3>
+        <div class="paso-toggle">+</div>
+      </div>
+      <div class="paso-body">
+        <span class="criterio">Criterio Global</span>
+        <p>Promover, proteger y dar apoyo efectivo a las madres y sus familias para poner en práctica la lactancia materna exclusiva durante los primeros seis meses de vida, y con alimentación complementaria adecuada hasta los dos años o más.</p>
+        <br>
+        <p>Se promueve la <strong>lactancia materna a libre demanda</strong> los primeros seis meses y con alimentación complementaria hasta los dos años. No se suministran a los bebés chupos ni biberones. Se cumple con el <strong>Código Internacional de Comercialización de Sucedáneos de la Leche Materna</strong> y las normas nacionales sobre comercialización de alimentos para lactantes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 7 -->
+  <div class="paso-item" onclick="togglePaso(this)">
+    <div class="paso-num c2">7</div>
+    <div>
+      <div class="paso-header">
+        <h3>Alojamiento conjunto de madre e hijo/a</h3>
+        <div class="paso-toggle">+</div>
+      </div>
+      <div class="paso-body">
+        <span class="criterio">Criterio Global</span>
+        <p>Favorecer el alojamiento conjunto de la madre y el niño o niña, incluso en caso de hospitalización de alguno de los dos.</p>
+        <br>
+        <p>Se crean condiciones para el <strong>fortalecimiento del vínculo entre la madre y su hijo</strong>. El contacto permanente favorece la adopción del rol materno y el bienestar del recién nacido. Se aplican <strong>horarios de visita extendidos</strong> para facilitar este acompañamiento.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 8 -->
+  <div class="paso-item" onclick="togglePaso(this)">
+    <div class="paso-num c3">8</div>
+    <div>
+      <div class="paso-header">
+        <h3>Atención integral en salud y nutrición a niñas y niños menores de seis años</h3>
+        <div class="paso-toggle">+</div>
+      </div>
+      <div class="paso-body">
+        <span class="criterio">Criterio Global</span>
+        <p>Proveer atención integral en salud y nutrición a todas las niñas y niños menores de seis años, asegurando el seguimiento dinámico del crecimiento y el desarrollo.</p>
+        <br>
+        <p>Se brinda atención integral a todos los menores de seis años que acuden a la institución. Se intervienen oportunamente las alteraciones detectadas, orientando a madres, padres y familias sobre los cuidados según la <strong>edad y condición del niño</strong>, respetando la diversidad y las diferencias.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 9 -->
+  <div class="paso-item" onclick="togglePaso(this)">
+    <div class="paso-num c4">9</div>
+    <div>
+      <div class="paso-header">
+        <h3>Atención con calidad y calidez: todas las personas como sujetos de derechos</h3>
+        <div class="paso-toggle">+</div>
+      </div>
+      <div class="paso-body">
+        <span class="criterio">Criterio Global</span>
+        <p>Garantizar atención con calidad y calidez en todos los servicios, partiendo del reconocimiento de las usuarias y usuarios como sujetos de derechos, promoviendo el respeto a la diferencia, la participación y el trato digno.</p>
+        <br>
+        <p>Se garantizan <strong>entornos protectores y espacios amigables</strong> en toda la institución. Se ofrece educación para la promoción de la salud, lactancia materna y nutrición adecuada. Se brinda información <strong>veraz, oportuna, completa y libre de presiones comerciales</strong>, y atención libre de discriminación para todas las madres, padres, niñas, niños y familias.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 10 -->
+  <div class="paso-item" onclick="togglePaso(this)">
+    <div class="paso-num c5">10</div>
+    <div>
+      <div class="paso-header">
+        <h3>Mecanismos de apoyo institucional y comunitario para la continuidad de la atención</h3>
+        <div class="paso-toggle">+</div>
+      </div>
+      <div class="paso-body">
+        <span class="criterio">Criterio Global</span>
+        <p>Disponer de mecanismos y estrategias de apoyo institucional y comunitario que favorezcan la continuidad de las acciones más allá de los servicios institucionales, con el fin de favorecer la salud y la nutrición materna e infantil.</p>
+        <br>
+        <p>Se participa activamente en el <strong>Comité de Lactancia Materna</strong> con la Secretaría de Salud Pública Municipal. Se promueve el intercambio de experiencias y la participación de representantes de la Secretaría de Salud Municipal y Departamental en el comité IAMII institucional, para establecer un <strong>trabajo mancomunado con la Red de Salud Pública</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- JUEGO -->
+<section id="juego">
+  <div class="juego-inner">
+    <p class="section-label">Aprende Jugando</p>
+    <h2 class="section-title">¿Qué harías en esta situación?</h2>
+    <p class="section-body">Elige la respuesta correcta haciendo clic en la imagen que corresponda. Cada escena está basada en los 10 pasos de la estrategia IAMII.</p>
+
+    <!-- Progress -->
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+    <div class="progress-label">
+      <span id="progressText">Pregunta 1 de 10</span>
+      <span class="score-live">⭐ <span id="scoreLive">0</span> pts</span>
+    </div>
+
+    <!-- Question card -->
+    <div class="question-card" id="questionCard">
+      <span class="q-scenario" id="qScenario">Escena</span>
+      <p class="q-text" id="qText">Cargando...</p>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="btn-next" id="btnNext" onclick="nextQuestion()">Siguiente →</button>
+    </div>
+
+    <!-- Results -->
+    <div class="result-screen" id="resultScreen">
+      <div class="result-trophy" id="resultTrophy">🏆</div>
+      <div class="result-title">¡Juego completado!</div>
+      <div class="result-score" id="resultScore">0 / 10</div>
+      <p class="result-msg" id="resultMsg"></p>
+      <div class="medals" id="medalsRow"></div>
+      <button class="btn-retry" onclick="restartGame()">🔄 Jugar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Estrategia <strong>IAMII – Instituciones Amigas de la Mujer y la Infancia con Enfoque Integral</strong></p>
+  <p style="margin-top:8px;">Fuente: Hospital Universitario del Valle &nbsp;·&nbsp; Módulo de capacitación institucional</p>
+  <p style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.12); color: var(--blush); font-weight: 500;">Autor: <strong style="color:#fff;">Kevin Harrison Lopez</strong> &nbsp;·&nbsp; Código <strong style="color:#fff;">222076008</strong></p>
+</footer>
+
+<script>
+  // ── Smooth scroll ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ── Accordion pasos ──
+  function togglePaso(item) {
+    const body = item.querySelector('.paso-body');
+    const isOpen = item.classList.contains('open');
+    item.classList.toggle('open', !isOpen);
+    body.classList.toggle('visible', !isOpen);
+  }
+
+  // ── GAME DATA ──
+  const allQuestions = [
+    {
+      paso: "Paso 1 – Política Institucional",
+      text: "El hospital necesita formalizar su compromiso con la salud materna e infantil. ¿Cuál es la acción correcta según IAMII?",
+      options: [
+        { emoji: "📋", label: "Crear una política institucional escrita con Comité IAMII mensual", correct: true },
+        { emoji: "📣", label: "Publicar un afiche en la sala de espera", correct: false },
+        { emoji: "💬", label: "Que cada médico actúe según su criterio personal", correct: false },
+        { emoji: "📅", label: "Reunirse una vez al año para revisar el tema", correct: false }
+      ],
+      feedbackOk: "✅ ¡Correcto! La estrategia exige una <strong>política institucional formal</strong> respaldada por un Comité IAMII que se reúne mensualmente con Resolución actualizada.",
+      feedbackFail: "❌ La estrategia requiere una <strong>política institucional definida</strong> con un Comité IAMII que se reúne mensualmente. No basta con acciones informales."
+    },
+    {
+      paso: "Paso 2 – Capacitación del Personal",
+      text: "Una nueva enfermera ingresa al área de maternidad. Según IAMII, ¿qué debe recibir?",
+      options: [
+        { emoji: "📚", label: "Solo lectura de un manual en su tiempo libre", correct: false },
+        { emoji: "🎓", label: "Capacitación teórica Y práctica en Lactancia Materna en la inducción", correct: true },
+        { emoji: "👂", label: "Observar cómo trabajan sus colegas durante 1 semana", correct: false },
+        { emoji: "📱", label: "Un video de YouTube sobre lactancia", correct: false }
+      ],
+      feedbackOk: "✅ ¡Muy bien! Todo personal nuevo debe recibir <strong>capacitación teórica y práctica</strong> en Lactancia Materna desde la inducción, cada mes.",
+      feedbackFail: "❌ IAMII exige capacitación con <strong>componente teórico y práctico</strong> incluida en la inducción mensual, no solo lectura o aprendizaje informal."
+    },
+    {
+      paso: "Paso 3 – Preparación para la Maternidad",
+      text: "Una mujer gestante de 32 semanas llega a consulta. ¿Qué servicio le debe ofrecer la institución?",
+      options: [
+        { emoji: "💊", label: "Solo formularle vitaminas prenatales", correct: false },
+        { emoji: "👨‍👩‍👧", label: "Invitarla al programa de preparación para la maternidad y paternidad con equipo interdisciplinario", correct: true },
+        { emoji: "🛌", label: "Pedirle que descanse en casa hasta el parto", correct: false },
+        { emoji: "📞", label: "Darle un número de teléfono por si tiene dudas", correct: false }
+      ],
+      feedbackOk: "✅ ¡Exacto! El <strong>programa interdisciplinario</strong> (ginecólogo, pediatra, enfermera, psicólogo, fisioterapeuta, entre otros) prepara a la madre y su familia para el parto, puerperio y lactancia.",
+      feedbackFail: "❌ La institución debe ofrecer un <strong>programa de preparación para la Maternidad y Paternidad</strong> desarrollado por un equipo interdisciplinario completo."
+    },
+    {
+      paso: "Paso 4 – Atención del Parto",
+      text: "Una madre está en trabajo de parto. ¿Qué práctica promueve IAMII en ese momento?",
+      options: [
+        { emoji: "🚪", label: "Que espere sola porque el personal está ocupado", correct: false },
+        { emoji: "👩‍⚕️", label: "Permitir que una persona significativa la acompañe y promover el parto respetado", correct: true },
+        { emoji: "📺", label: "Ponerle televisión para distraerla", correct: false },
+        { emoji: "💉", label: "Aplicar procedimientos sin explicarle nada para agilizar", correct: false }
+      ],
+      feedbackOk: "✅ ¡Correcto! IAMII exige <strong>parto acompañado por una persona significativa</strong> elegida por la madre, en un ambiente digno y de respeto: parto respetado.",
+      feedbackFail: "❌ El paso 4 de IAMII garantiza que la madre esté <strong>acompañada de una persona significativa</strong> y que reciba atención con calidad, calidez y respeto."
+    },
+    {
+      paso: "Paso 4 – Contacto Piel a Piel",
+      text: "Justo después de nacer el bebé, ¿qué acción verifica la lista de chequeo de IAMII?",
+      options: [
+        { emoji: "🧴", label: "Que el bebé sea bañado inmediatamente", correct: false },
+        { emoji: "🤱", label: "Que el bebé sea colocado en contacto piel a piel y lacte en la primera hora", correct: true },
+        { emoji: "🏥", label: "Que el bebé sea llevado a la nursery", correct: false },
+        { emoji: "📸", label: "Que la familia tome fotos desde el pasillo", correct: false }
+      ],
+      feedbackOk: "✅ ¡Perfecto! La lista de chequeo institucional verifica que el bebé fue colocado en <strong>contacto piel a piel</strong> y que recibió <strong>lactancia en la primera hora</strong> de nacido.",
+      feedbackFail: "❌ IAMII verifica que el recién nacido sea colocado en <strong>contacto piel a piel</strong> con su madre y reciba <strong>lactancia en la primera hora</strong> de vida."
+    },
+    {
+      paso: "Paso 5 – Atención Posparto",
+      text: "Una madre que acaba de dar a luz necesita ser dada de alta. ¿Qué debe garantizar la institución antes de que se vaya?",
+      options: [
+        { emoji: "🚗", label: "Llamar un taxi para que llegue rápido a casa", correct: false },
+        { emoji: "💉", label: "Vacunación del recién nacido, TSH neonatal, hemoclasificación y educación en autocuidado", correct: true },
+        { emoji: "🍼", label: "Entregarle biberones y fórmula de regalo", correct: false },
+        { emoji: "📄", label: "Solo entregarle la factura del parto", correct: false }
+      ],
+      feedbackOk: "✅ ¡Muy bien! Antes del alta se garantiza <strong>vacunación PAI, TSH neonatal, hemoclasificación</strong> y educación completa sobre autocuidado, nutrición y signos de alarma.",
+      feedbackFail: "❌ El paso 5 exige vacunación oportuna según el <strong>Esquema PAI</strong>, TSH neonatal, hemoclasificación y educación sobre <strong>autocuidado y signos de alarma</strong>."
+    },
+    {
+      paso: "Paso 6 – Lactancia Materna",
+      text: "Una madre pregunta cuánto tiempo debe dar lactancia materna exclusiva. Según IAMII, ¿cuál es la respuesta correcta?",
+      options: [
+        { emoji: "📅", label: "Solo el primer mes, después puede cambiar a fórmula", correct: false },
+        { emoji: "🤱", label: "Exclusiva los primeros 6 meses, con alimentación complementaria hasta los 2 años o más", correct: true },
+        { emoji: "🍶", label: "Puede combinar con biberón desde la primera semana", correct: false },
+        { emoji: "🤷", label: "Lo que la madre decida sin ninguna orientación", correct: false }
+      ],
+      feedbackOk: "✅ ¡Excelente! IAMII promueve <strong>lactancia materna exclusiva los primeros 6 meses</strong> y con <strong>alimentación complementaria hasta los 2 años o más</strong>, sin biberones ni chupos.",
+      feedbackFail: "❌ La estrategia establece <strong>lactancia exclusiva los primeros 6 meses</strong> y complementaria hasta los <strong>2 años o más</strong>. No se deben ofrecer biberones ni chupos."
+    },
+    {
+      paso: "Paso 7 – Alojamiento Conjunto",
+      text: "El bebé de María nació sano pero el hospital tiene una norma de llevar a todos los bebés a la nursery por las noches. Según IAMII, ¿qué debería hacer la institución?",
+      options: [
+        { emoji: "🏨", label: "Seguir la norma: los bebés a la nursery siempre", correct: false },
+        { emoji: "👶", label: "Favorecer el alojamiento conjunto madre-bebé, incluso de noche", correct: true },
+        { emoji: "⏰", label: "Llevar el bebé cada 3 horas para que la madre no se canse", correct: false },
+        { emoji: "📋", label: "Consultar con administración antes de decidir", correct: false }
+      ],
+      feedbackOk: "✅ ¡Correcto! El paso 7 favorece el <strong>alojamiento conjunto permanente</strong> de madre e hijo/a para fortalecer el vínculo y apoyar la lactancia. Incluye horarios de visita extendidos.",
+      feedbackFail: "❌ IAMII exige <strong>alojamiento conjunto</strong> de la madre y su bebé. El contacto permanente fortalece el vínculo y favorece la lactancia materna."
+    },
+    {
+      paso: "Paso 9 – Trato Digno",
+      text: "Una madre indígena llega al hospital con su pareja. El personal se burla de sus costumbres. Según IAMII, ¿qué debería ocurrir?",
+      options: [
+        { emoji: "😶", label: "Ignorar la situación porque 'siempre ha sido así'", correct: false },
+        { emoji: "🤝", label: "Garantizar atención libre de discriminación, respetando la diversidad y su dignidad como sujetos de derechos", correct: true },
+        { emoji: "📞", label: "Pedir a la madre que vuelva en otro momento", correct: false },
+        { emoji: "📝", label: "Anotar el incidente pero no hacer nada", correct: false }
+      ],
+      feedbackOk: "✅ ¡Muy bien! El paso 9 garantiza <strong>atención libre de discriminación</strong>, respeto a la diferencia, trato digno y participación para todas las personas, sin importar su origen.",
+      feedbackFail: "❌ IAMII exige <strong>entornos protectores y trato digno</strong> para todas las madres, padres, niñas, niños y familias. La discriminación es completamente contraria a la estrategia."
+    },
+    {
+      paso: "Paso 10 – Redes Comunitarias",
+      text: "La institución quiere que las madres continúen practicando la lactancia materna en casa. ¿Cuál es la mejor acción según IAMII?",
+      options: [
+        { emoji: "📱", label: "Publicar consejos en redes sociales del hospital", correct: false },
+        { emoji: "🌐", label: "Participar en el Comité de Lactancia con la Secretaría de Salud y fortalecer redes comunitarias de apoyo", correct: true },
+        { emoji: "🎁", label: "Regalar cartillas a las madres al momento del alta", correct: false },
+        { emoji: "📻", label: "Poner una cuña radial mensual", correct: false }
+      ],
+      feedbackOk: "✅ ¡Perfecto! El paso 10 establece <strong>trabajo mancomunado con la Red de Salud Pública</strong>, participación en el Comité de Lactancia con la Secretaría de Salud y grupos comunitarios de apoyo.",
+      feedbackFail: "❌ IAMII requiere mecanismos de <strong>continuidad más allá de la institución</strong>: comités con la Secretaría de Salud y redes comunitarias que apoyen a las familias en el hogar."
+    }
+  ];
+
+  // ── Game state ──
+  let questions = [];
+  let current = 0;
+  let score = 0;
+  let answered = false;
+
+  function shuffle(arr) {
+    return [...arr].sort(() => Math.random() - 0.5);
+  }
+
+  function restartGame() {
+    questions = shuffle(allQuestions);
+    current = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('resultScreen').classList.remove('show');
+    document.getElementById('questionCard').style.display = '';
+    document.getElementById('progressBar').parentElement.style.display = '';
+    document.getElementById('progressLabel') && (document.getElementById('progressLabel').style.display = '');
+    document.getElementById('scoreLive').textContent = '0';
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = questions[current];
+    answered = false;
+
+    // Progress
+    const pct = (current / questions.length) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `Pregunta ${current + 1} de ${questions.length}`;
+
+    // Question content
+    document.getElementById('qScenario').textContent = q.paso;
+    document.getElementById('qText').textContent = q.text;
+
+    // Options
+    const grid = document.getElementById('optionsGrid');
+    grid.innerHTML = '';
+    const opts = shuffle(q.options);
+    opts.forEach((opt, i) => {
+      const card = document.createElement('div');
+      card.className = 'opt-card';
+      card.innerHTML = `<span class="opt-emoji">${opt.emoji}</span><span class="opt-label">${opt.label}</span>`;
+      card.addEventListener('click', () => selectOption(card, opt.correct, q));
+      grid.appendChild(card);
+    });
+
+    // Reset feedback & next btn
+    const fb = document.getElementById('feedbackBox');
+    fb.className = 'feedback-box';
+    fb.innerHTML = '';
+    document.getElementById('btnNext').classList.remove('show');
+
+    // Animate card
+    const card = document.getElementById('questionCard');
+    card.style.animation = 'none';
+    void card.offsetWidth;
+    card.style.animation = 'fadeSlide 0.4s ease';
+  }
+
+  function selectOption(card, isCorrect, q) {
+    if (answered) return;
+    answered = true;
+
+    // Mark all cards
+    document.querySelectorAll('.opt-card').forEach(c => c.classList.add('disabled'));
+    card.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    // If wrong, highlight correct
+    if (!isCorrect) {
+      document.querySelectorAll('.opt-card').forEach(c => {
+        const label = c.querySelector('.opt-label').textContent;
+        const match = q.options.find(o => o.label === label && o.correct);
+        if (match) c.classList.add('correct');
+      });
+    }
+
+    // Score
+    if (isCorrect) score++;
+    document.getElementById('scoreLive').textContent = score;
+
+    // Feedback
+    const fb = document.getElementById('feedbackBox');
+    fb.className = 'feedback-box show ' + (isCorrect ? 'ok' : 'fail');
+    fb.innerHTML = isCorrect ? q.feedbackOk : q.feedbackFail;
+
+    // Next button
+    document.getElementById('btnNext').classList.add('show');
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current >= questions.length) {
+      showResults();
+    } else {
+      renderQuestion();
+    }
+  }
+
+  function showResults() {
+    document.getElementById('questionCard').style.display = 'none';
+    document.getElementById('progressBar').style.width = '100%';
+
+    const rs = document.getElementById('resultScreen');
+    rs.classList.add('show');
+
+    document.getElementById('resultScore').textContent = `${score} / ${questions.length}`;
+    document.getElementById('progressText').textContent = `¡Completado!`;
+
+    let trophy, msg;
+    if (score === 10) {
+      trophy = '🏆'; msg = '¡Perfecto! Conoces muy bien la estrategia IAMII. Estás listo para aplicarla y compartirla con tu comunidad.';
+    } else if (score >= 7) {
+      trophy = '🥇'; msg = '¡Excelente resultado! Tienes un sólido conocimiento de IAMII. Repasa los pasos donde tuviste dudas.';
+    } else if (score >= 5) {
+      trophy = '🥈'; msg = '¡Buen intento! Vas por buen camino. Te recomendamos repasar los 10 pasos de la estrategia y volver a jugar.';
+    } else {
+      trophy = '📖'; msg = 'Sigue aprendiendo. Lee con calma cada sección de esta página y vuelve a intentarlo. ¡Cada intento cuenta!';
+    }
+    document.getElementById('resultTrophy').textContent = trophy;
+    document.getElementById('resultMsg').textContent = msg;
+
+    // Mini medals
+    const medals = [
+      { emoji: '🤱', label: 'Lactancia' },
+      { emoji: '👶', label: 'Infancia' },
+      { emoji: '🏥', label: 'Calidad' },
+      { emoji: '🌿', label: 'Bienestar' }
+    ];
+    document.getElementById('medalsRow').innerHTML = medals
+      .map(m => `<div class="medal"><span>${m.emoji}</span>${m.label}</div>`).join('');
+  }
+
+  // Start game on load
+  restartGame();
+</script>
+</body>
+</html>
